@@ -1,48 +1,29 @@
 These are all of the current methods for our api:
+These have to be called with the [asteroid lib] (https://github.com/mondora/asteroid).
 
-## POST /users/login, /users/register
-This requires an object with the following properties:
-* ``username``
-* ``password``
+### Create User
+`accounts.newUser` params: `String username, String password, int roomId`
 
-### Response
+This will create a new user and associate it with the given roomId. Make sure the `roomId` doesn't already have a sensor or it will throw an error.
 
-```js
-// successful response, with HTTP code 200
-{
-  token: "string",
-  tokenExpires: "ISO encoded date string",
-  id: "user id"
-}
+This method will return the id of the created user
+Be sure to call `loginWithPassword` after this.
 
-// error response, with HTTP code 500
-{
-  error: "error-code",
-  reason: "Human readable error string"
-}
-```
+### Set Room
+`accounts.setRoom` params: `int roomId`
 
-## POST /api/add_sensor
-This requires an object with the following properties:
-* ``authToken`` (your token returned from /users/login)
-* ``room`` (the id of an available room from /rooms_available/)
+This will change which room you are associate with.
 
-### Response
-This will either return a 200 or 500 response that is empty.
+This method will return the room id if successful.
 
-## GET /rooms_available/
-### Response
-```js
-// successful response, with HTTP code 200
-{
-  rooms: "an array of the currently available rooms"
-}
-```
+### Get Available Rooms
+`rooms.getAvailable`
 
-## POST /api/room_status/:id
-This requires an object with the following properties:
-* ``authToken`` (your token returned from /users/login)
-* ``status`` (the room status 0 for vacant, 1 for occupied)
+This will return and array of roomIds that have not been assigned a sensor yet.
 
-### Response
-This will either return a 200 or 500 response that is empty.
+## Set Status
+`rooms.setStatus` params: `int status`
+
+This will set the status of your room, 0 for occupied, 1 for vacant.
+
+This will return either occupied or vacant.
